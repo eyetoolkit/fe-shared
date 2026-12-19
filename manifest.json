@@ -8,6 +8,7 @@
     "site-header.js",
     "coins.mjs",
     "tokens.css",
+    "ui-kit.css",
     "README.md",
     "robots.txt.tpl",
     "ai.txt.tpl",
@@ -15,8 +16,7 @@
     "manifest.webmanifest.tpl",
     "analytics.js",
     "consent.css",
-    "invite-card.mjs",
-    "tri-ui.css"
+    "invite-card.mjs"
   ],
   "memoryduel": [
     "sso-bridge.js",
@@ -26,18 +26,18 @@
     "site-header.js",
     "coins.mjs",
     "tokens.css",
+    "ui-kit.css",
     "README.md",
     "analytics.js",
     "consent.css",
-    "invite-card.mjs",
-    "tri-ui.css"
+    "invite-card.mjs"
   ],
   "mathduel": [
     "identity.js",
     "coins.mjs",
     "tokens.css",
+    "ui-kit.css",
     "analytics.js",
-    "consent.css",
-    "tri-ui.css"
+    "consent.css"
   ]
 }
