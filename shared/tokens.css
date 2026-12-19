@@ -28,8 +28,10 @@
  * --indigo* / --ink…只在站点兼容层）见文件末尾「兼容别名」段。
  * ============================================================ */
 
-/* ── 字体（站内自托管，CSP font-src 'self'；三站 /fonts/ 均含以下 5 个文件） ──
- * 字体文件声明本身不触发下载，仅在被 font-family 引用时按字形取用。 */
+/* ── 字体（站内自托管，CSP font-src 'self'） ──
+ * 本文件只声明三站必带的两族：Sora（正文可变 400–800）+ Space Grotesk（标题 400/700）。
+ * JetBrains Mono 按需加载：memoryduel 在 md-skin.css、numeriduel 在 tokens-mono.css、
+ * boardduel 在需等宽的页面声明；--font-mono 已带系统等宽回退，不声明也能降级显示。 */
 @font-face {
   font-family: 'Sora';
   font-style: normal; font-weight: 400 800; font-display: swap;
@@ -45,17 +47,6 @@
   font-style: normal; font-weight: 700; font-display: swap;
   src: url('/fonts/space-grotesk-latin-700.woff2') format('woff2');
 }
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal; font-weight: 500; font-display: swap;
-  src: url('/fonts/jetbrains-mono-latin-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal; font-weight: 700; font-display: swap;
-  src: url('/fonts/jetbrains-mono-latin-700.woff2') format('woff2');
-}
-
 /* ════════════════════════════════════════════════
  * 浅色令牌（默认 · 三站唯一口径）
  * ════════════════════════════════════════════════ */
