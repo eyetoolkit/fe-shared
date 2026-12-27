@@ -16,7 +16,9 @@
     "manifest.webmanifest.tpl",
     "analytics.js",
     "consent.css",
-    "invite-card.mjs"
+    "invite-card.mjs",
+    "install-prompt-store.ts",
+    "capabilities-core.ts"
   ],
   "memoryduel": [
     "sso-bridge.js",
@@ -30,7 +32,9 @@
     "README.md",
     "analytics.js",
     "consent.css",
-    "invite-card.mjs"
+    "invite-card.mjs",
+    "install-prompt-store.ts",
+    "capabilities-core.ts"
   ],
   "mathduel": [
     "identity.js",
@@ -38,6 +42,8 @@
     "tokens.css",
     "ui-kit.css",
     "analytics.js",
-    "consent.css"
+    "consent.css",
+    "install-prompt-store.ts",
+    "capabilities-core.ts"
   ]
 }
