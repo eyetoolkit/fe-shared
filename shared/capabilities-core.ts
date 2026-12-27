@@ -157,7 +157,7 @@ export function collectCapabilityEnv(winLike: unknown, docLike?: unknown): Capab
     document?: { documentElement?: unknown } | null;
     localStorage?: unknown;
   } | null;
-  const doc = (docLike !== undefined ? docLike : w?.document) || null;
+  const doc: { documentElement?: unknown } | null = ((docLike !== undefined ? docLike : w?.document) || null) as { documentElement?: unknown } | null;
   const nav = w ? w.navigator : null;
   const de = (doc && doc.documentElement) as {
     dataset?: { motion?: string } | undefined;
