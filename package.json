@@ -1,0 +1,8 @@
+{
+  "name": "arena-fe-shared",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/install-prompt-store.test.mjs tests/capabilities-core.test.mjs"
+  }
+}
