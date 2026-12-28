@@ -168,6 +168,8 @@
       .then(function (d) {
         var s = (d && d.data) || {};
         if (s.pid && s.token) {
+          // 二次检查：若并发请求或 #mdh= 移交已写入凭证，放弃覆盖（避免把刚受让的身份冲掉）
+          if (token()) return true;
           try { global.localStorage.setItem('md_session', JSON.stringify({ pid: s.pid, token: s.token })); } catch (e) {}
           return true;
         }
