@@ -1,7 +1,7 @@
 /**
  * tri-sites · 三站共用邀请卡引擎（2026-10-29）
  * ─────────────────────────────────────────────────────────────
- * BoardDuel / MemoryDuel（/api/md/qr）/ NumeriDuel 三站的邀请卡
+ * BoardDuel / RecallDuel（/api/md/qr）/ NumeriDuel 三站的邀请卡
  * 曾经是三套独立引擎（identity.js 式「三版修复互不回流」的坑已经
  * 踩过一次：memoryduel 的芯片截断修复不会自动回到 boardduel）。
  * 本模块把「Canvas 600×760 大图 + 弹窗（二维码行/链接行/复制/保存/分享）」
@@ -175,7 +175,7 @@ export async function renderInviteCard(canvas, cfg) {
 
   // 三格数据芯片。
   // 🔴 截断修复（memoryduel 10-29）：标签 16 字内、值 12 字内用原字号，
-  //    超长先缩字再截断 —— "Sequence Memory Duel" 这种长名不再 "…Memor" 破相。
+  //    超长先缩字再截断 —— "Sequence RecallDuel" 这种长名不再 "…Memor" 破相。
   const stats = (cfg.stats || []).slice(0, 3);
   if (stats.length) {
     const bw = (W - 80) / 3;
