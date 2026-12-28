@@ -9,7 +9,7 @@
 | 文件 | 用途 | 三站位置 |
 |------|------|---------|
 | `robots.txt.tpl` | 搜索引擎爬虫规则 | 各站 `robots.txt` |
-| `ai.txt.tpl` | AI 爬虫说明 | 各站 `ai.txt`（MemoryDuel 暂无） |
+| `ai.txt.tpl` | AI 爬虫说明 | 各站 `ai.txt`（RecallDuel 暂无） |
 | `llms.txt.tpl` | LLM 描述（可选） | 各站 `llms.txt`（NumeriDuel 才有） |
 | `404.html.tpl` | 错误页模板 | 各站 `404.html` |
 | `manifest.webmanifest.tpl` | PWA manifest 模板 | 各站 `manifest.webmanifest` |

@@ -15,7 +15,10 @@
 (function () {
   'use strict';
 
-  var SISTER_HOSTS = ['numeriduel.com', 'mathduel.games', 'boardduel.com', 'memoryduel.com'];
+  // Wave 2（2026-12-28）：recallduel.com 是知识问答新主域（RecallDuel），
+  // 与 numeriduel / mathduel / boardduel / memoryduel 同属一套 /api/auth SSO。
+  // 本地副本，需回流 eyetoolkit/fe-shared。
+  var SISTER_HOSTS = ['numeriduel.com', 'mathduel.games', 'boardduel.com', 'memoryduel.com', 'recallduel.com'];
   var LEGACY_KEY = 'sso_token_v1';
   var RELOAD_FLAG = 'sso_reloaded_v1';
 

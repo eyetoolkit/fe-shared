@@ -79,7 +79,7 @@
     var SISTER_SITES = [
       { id: "board", name: "Board Duel", href: "https://www.boardduel.com/" },
       { id: "math", name: "Numeri Duel", href: "https://numeriduel.com/" },
-      { id: "memory", name: "Memory Duel", href: "https://memoryduel.com/" }
+      { id: "memory", name: "RecallDuel", href: "https://www.recallduel.com/" }
     ];
 
     var LANG_NATIVE = { en: "English" }; // TEMP: multilingual disabled

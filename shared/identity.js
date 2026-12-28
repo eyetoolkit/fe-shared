@@ -50,8 +50,11 @@
     },
     {
       // memoryduel 走 D1 players 表，改名前必须先有 pid + token 会话
+      // 2026-12-28 RecallDuel（Wave 2）：recallduel.com 与 memoryduel.com 共用同一套
+      // /api/md/* 端点与 md_session 键；不加上新域会落到 SITES[0]（mathduel）默认项，
+      // 读 /api/account/me 永远取不到名字。本地副本，需回流 eyetoolkit/fe-shared。
       id: 'memoryduel',
-      host: /(^|\.)memoryduel\.com$/,
+      host: /(^|\.)(memoryduel|recallduel)\.com$/,
       read: '/api/md/me',
       write: '/api/md/me/rename',
       field: 'name',
@@ -145,6 +148,18 @@
   }
   function ensureSession() {
     if (!site.session) return Promise.resolve(true);
+    // Wave 2（#mdh= 一次性移交消费）：/js/md-handoff.js 会在 <head> 里先落一个
+    // window.__mdHandoffPromise，成功后把受让的 {pid, token} 写进 md_session。
+    // 这里必须等它结束再决定要不要 POST /api/md/session —— 否则会用「空会话」
+    // 抢在移交给到之前建出一个新 pid，用户带过来的身份当场作废。
+    // 未加载该脚本的站（或无 #mdh= 时）它是一个已 resolve 的 Promise，无额外延迟。
+    var boot = global.__mdHandoffPromise;
+    if (boot && typeof boot.then === 'function') {
+      return boot.then(ensureSessionNow, ensureSessionNow);
+    }
+    return ensureSessionNow();
+  }
+  function ensureSessionNow() {
     if (token()) return Promise.resolve(true);
     return fetch(site.session, {
       method: 'POST', credentials: 'include',
