@@ -17,6 +17,14 @@
    site-header.nav.js（每站一份，天然按站不同），本文件只留逻辑，
    三站逐字节一致（漂移契约 STRICT）。加载失败时降级为空菜单并
    console.warn，不阻塞页面。
+
+   2026-12-29 批 1 字标（Duel 矩阵 UI 规格 §4.2 / §4.3）：
+   .sh-brand = 20×20 内联符号（svg.mk，viewBox 64）+ 8px 间距 + 单色词标
+   （Space Grotesk 700 / 20px / -.02em / var(--text-strong)，去 <b> 双色）。
+   符号按 data-brand-a/b 选站（board / memory / recall / numeri）——MD 与 RD
+   同为 data-site="memory"，不能只靠 SITE_ID；data-mark 仅作兜底。
+   符号底版 fill 用 var(--site-mark, 站色回退)：--site-mark 由各站入口 CSS
+   覆盖，BD 走默认 #4F46E5 不写覆盖；不写进 shared/tokens.css（否则 RD 串色）。
    ============================================================ */
 (function () {
   "use strict";
@@ -54,10 +62,6 @@
     if (!mount || mount.dataset.built) return;
     mount.dataset.built = "1";
 
-    var ICON_BASE = "/shared/icons.svg#";
-    function icon(id, cls) {
-      return '<svg class="duel-icon' + (cls ? " " + cls : "") + '" aria-hidden="true"><use href="' + ICON_BASE + id + '"></use></svg>';
-    }
     function t(key, fallback) {
       try {
         var r = null;
@@ -74,6 +78,32 @@
     try { nav = JSON.parse(mount.dataset.nav || "[]"); } catch (e) { nav = []; }
 
     var SITE_ID = (document.documentElement.dataset.site || "board");
+
+    /* 品牌符号（2026-12-29 批 1 字标）：20×20 内联 SVG，64 网格等比（四站母题见 UI 规格 §4.2）。
+       四格棋盘=board / 双卡=memory / 对向双箭头=recall / 数值对分=numeri。
+       底版 fill=var(--site-mark, 站色回退)；双卡挖孔填回底版色，须与底版同一表达式。
+       MD 与 RD 的 SITE_ID 都是 memory → 先用 data-brand-a/b 取名，data-mark/SITE_ID 只作兜底。 */
+    var BRAND_SVG = {
+      board:  { fill: "#4F46E5", body: '<g fill="#fff"><rect x="14" y="14" width="16" height="16" rx="2"/><rect x="34" y="34" width="16" height="16" rx="2"/></g><g fill="#fff" opacity=".55"><rect x="34" y="14" width="16" height="16" rx="2"/><rect x="14" y="34" width="16" height="16" rx="2"/></g>' },
+      memory: { fill: "#7C3AED", body: '<rect x="15" y="17" width="14" height="30" rx="3" fill="#fff"/><rect x="35" y="17" width="14" height="30" rx="3" fill="#fff" opacity=".55"/><circle cx="22" cy="32" r="3.5" fill="var(--site-mark,#7C3AED)"/><circle cx="42" cy="32" r="3.5" fill="var(--site-mark,#7C3AED)"/>' },
+      recall: { fill: "#0E7490", body: '<path d="M14 14 H21 L30 32 L21 50 H14 L23 32 Z" fill="#fff"/><path d="M50 14 H43 L34 32 L43 50 H50 L41 32 Z" fill="#fff" opacity=".55"/>' },
+      numeri: { fill: "#EA580C", body: '<path d="M14 14 H48 L14 48 Z" fill="#fff"/><path d="M50 16 V50 H16 Z" fill="#fff" opacity=".55"/>' }
+    };
+    function brandKey() {
+      var n = (a + b).toLowerCase();
+      if (n.indexOf("board") === 0) return "board";
+      if (n.indexOf("memory") === 0) return "memory";
+      if (n.indexOf("recall") === 0) return "recall";
+      if (n.indexOf("numeri") === 0 || n.indexOf("math") === 0) return "numeri";
+      if (mark === "duel-chess") return "board";
+      return SITE_ID === "board" ? "board" : SITE_ID === "math" ? "numeri" : "memory";
+    }
+    function brandMark() {
+      var m = BRAND_SVG[brandKey()];
+      return '<svg class="mk" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true" focusable="false">' +
+        '<rect width="64" height="64" rx="14" fill="var(--site-mark,' + m.fill + ')"/>' + m.body + '</svg>';
+    }
+
     /* 导航数据来自 site-header.nav.js（每站一份站点定制文件） */
     var games = (window.__SH_NAV__ && window.__SH_NAV__.games) || [];
     var SISTER_SITES = [
@@ -188,8 +218,8 @@
     header.innerHTML =
       '<div class="sh-in">' +
         '<a class="sh-brand" href="/" aria-label="' + (a + b) + '">' +
-          '<span class="mark">' + icon(mark) + '</span>' +
-          '<span>' + a + (b ? '<b>' + b + '</b>' : '') + '</span>' +
+          brandMark() +
+          '<span>' + a + (b || '') + '</span>' +
         '</a>' +
         '<nav class="sh-nav" aria-label="primary"></nav>' +
         '<span class="sh-spacer"></span>' +
