@@ -32,7 +32,6 @@
     "README.md",
     "analytics.js",
     "consent.css",
-    "invite-card.mjs",
     "install-prompt-store.ts",
     "capabilities-core.ts"
   ],
